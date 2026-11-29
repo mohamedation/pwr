@@ -1,19 +1,16 @@
-
-
 #pragma once
 
 #include <cstdint>
 
 namespace view {
 
-// some font constants
 constexpr const char* ICON_SIGN_OUT           = "\uE42A";
 constexpr const char* ICON_MOON               = "\uE330";
 constexpr const char* ICON_SUN                = "\uE474";
-/** Navbar Select hint: left+right square arrows (Phosphor-Fill only). */
 constexpr const char* ICON_SELECT_ARROWS      = "\uE074\uE076";
-constexpr const char* ICON_ARROWS_CLOCKWISE   = "\uE094"; // arrows-clockwise (reboot)
-constexpr const char* ICON_POWER              = "\uE3DA"; // power
+constexpr const char* ICON_ARROWS_CLOCKWISE   = "\uE094";
+constexpr const char* ICON_POWER              = "\uE3DA";
+constexpr const char* ICON_TIMER              = "\uE492";
 constexpr const char* ICON_WIFI_NONE          = "\uE4F0";
 constexpr const char* ICON_WIFI_LOW           = "\uE4EC";
 constexpr const char* ICON_WIFI_MEDIUM        = "\uE4EE";
@@ -28,7 +25,6 @@ constexpr const char* ICON_BAT_CHARGING       = "\uE0BC";
 
 namespace color {
 
-// Naive UI common color tokens, flattened to solid RGB values for LVGL.
 namespace light {
 constexpr uint32_t kPrimary      = 0x18a058;
 constexpr uint32_t kInfo         = 0x2080f0;
