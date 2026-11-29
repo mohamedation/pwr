@@ -1,16 +1,17 @@
 {
   "app_name": "PWR",
   "package_name": "pwr",
-  "version": "0.1.0",
-  "description": "Shut down or restart Cardputer Zero",
+  "version": "0.2.0",
+  "description": "Restart, shut down, or schedule power off on Cardputer Zero",
 
   "store": {
-    "summary": "Shut down or restart your Cardputer Zero",
-    "description": "Confirm, then safely shut down or restart the device from APPLaunch.",
+    "summary": "Restart, shut down, or schedule a timed power off",
+    "description": "Confirm Restart or Shut down from APPLaunch, or use Timer to schedule power off in 5–120 minutes (or a custom delay).",
     "categories": ["System Tools"],
     "screenshots": [
       "screenshot/store-home-dark.png",
       "screenshot/store-confirm-dark.png",
+      "screenshot/store-timer-dark.png",
       "screenshot/store-home-light.png"
     ],
     "icon": "assets/images/pwr-store.png",
