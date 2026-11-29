@@ -190,7 +190,6 @@ private:
                     return true;
                 }
                 if (key == LV_KEY_ENTER) {
-                    // Defer screen teardown until LVGL finishes keypad processing.
                     lv_async_call(deferred_activate_cb, this);
                     return true;
                 }
@@ -202,7 +201,10 @@ private:
                 }
             }
             else if (view_model_.current_page() == model::AppPage::Schedule) {
-                if (view_model_.custom_input_active()) {
+                const bool on_custom = view_model_.is_custom_schedule_option();
+                const bool typing_custom = view_model_.custom_input_active();
+
+                if (typing_custom || on_custom) {
                     if (key == LV_KEY_BACKSPACE || key == LV_KEY_DEL) {
                         view_model_.backspace_custom_digit();
                         return true;
@@ -211,6 +213,9 @@ private:
                         view_model_.append_custom_digit(static_cast<unsigned>(key - '0'));
                         return true;
                     }
+                }
+
+                if (typing_custom) {
                     if (key == LV_KEY_ENTER) {
                         lv_async_call(deferred_confirm_cb, this);
                         return true;
@@ -220,13 +225,13 @@ private:
                     }
                 }
                 else {
-                    if (key == LV_KEY_LEFT || key == 'z' || key == 'Z' ||
-                        key == LV_KEY_UP) {
+                    if (key == LV_KEY_LEFT || key == LV_KEY_UP || key == 'z' ||
+                        key == 'Z' || key == 'f' || key == 'F') {
                         view_model_.focus_schedule_previous();
                         return true;
                     }
-                    if (key == LV_KEY_RIGHT || key == 'c' || key == 'C' ||
-                        key == LV_KEY_DOWN) {
+                    if (key == LV_KEY_RIGHT || key == LV_KEY_DOWN || key == 'c' ||
+                        key == 'C' || key == 'x' || key == 'X') {
                         view_model_.focus_schedule_next();
                         return true;
                     }

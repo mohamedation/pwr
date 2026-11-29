@@ -191,13 +191,33 @@ uint32_t map_evdev_key(uint16_t code) {
             return LV_KEY_LEFT;
         case KEY_RIGHT:
             return LV_KEY_RIGHT;
+        case KEY_UP:
+            return LV_KEY_UP;
+        case KEY_DOWN:
+            return LV_KEY_DOWN;
         case KEY_ENTER:
         case KEY_KPENTER:
             return LV_KEY_ENTER;
+        case KEY_BACKSPACE:
+            return LV_KEY_BACKSPACE;
+        case KEY_DELETE:
+            return LV_KEY_DEL;
         case KEY_Z:
             return 'z';
+        case KEY_X:
+            return 'x';
         case KEY_C:
             return 'c';
+        case KEY_F:
+            return 'f';
+        case KEY_0:
+            return '0';
+        case KEY_1:
+            return '1';
+        case KEY_2:
+            return '2';
+        case KEY_3:
+            return '3';
         case KEY_4:
             return '4';
         case KEY_5:
@@ -208,6 +228,8 @@ uint32_t map_evdev_key(uint16_t code) {
             return '7';
         case KEY_8:
             return '8';
+        case KEY_9:
+            return '9';
         case KEY_SYSRQ:
             return kKeyPrintScreen;
         case KEY_HELP:
@@ -228,10 +250,13 @@ bool has_nav_keys(int fd) {
         return (key_bits[code / bits_per_word] & (1UL << (code % bits_per_word))) != 0;
     };
 
-    return has_key(KEY_ESC) || has_key(KEY_LEFT) || has_key(KEY_RIGHT) || has_key(KEY_ENTER) ||
-           has_key(KEY_KPENTER) || has_key(KEY_Z) || has_key(KEY_C) || has_key(KEY_4) ||
-           has_key(KEY_5) || has_key(KEY_6) || has_key(KEY_7) || has_key(KEY_8) ||
-           has_key(KEY_SYSRQ) || has_key(KEY_HELP);
+    return has_key(KEY_ESC) || has_key(KEY_LEFT) || has_key(KEY_RIGHT) || has_key(KEY_UP) ||
+           has_key(KEY_DOWN) || has_key(KEY_ENTER) || has_key(KEY_KPENTER) ||
+           has_key(KEY_BACKSPACE) || has_key(KEY_DELETE) || has_key(KEY_Z) || has_key(KEY_C) ||
+           has_key(KEY_F) || has_key(KEY_X) || has_key(KEY_0) || has_key(KEY_1) || has_key(KEY_2) ||
+           has_key(KEY_3) || has_key(KEY_4) || has_key(KEY_5) || has_key(KEY_6) ||
+           has_key(KEY_7) || has_key(KEY_8) || has_key(KEY_9) || has_key(KEY_SYSRQ) ||
+           has_key(KEY_HELP);
 }
 
 void evdev_read_cb(lv_indev_t* indev, lv_indev_data_t* data) {
@@ -429,6 +454,14 @@ const char* describe_key(uint32_t key) {
             return "Left";
         case LV_KEY_RIGHT:
             return "Right";
+        case LV_KEY_UP:
+            return "Up";
+        case LV_KEY_DOWN:
+            return "Down";
+        case LV_KEY_BACKSPACE:
+            return "Backspace";
+        case LV_KEY_DEL:
+            return "Delete";
         case kKeyPrintScreen:
             return "PrintScreen";
         case kKeyHelp:
