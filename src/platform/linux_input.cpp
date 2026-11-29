@@ -208,6 +208,8 @@ uint32_t map_evdev_key(uint16_t code) {
             return 'x';
         case KEY_C:
             return 'c';
+        case KEY_D:
+            return 'd';
         case KEY_F:
             return 'f';
         case KEY_0:
@@ -252,9 +254,9 @@ bool has_nav_keys(int fd) {
 
     return has_key(KEY_ESC) || has_key(KEY_LEFT) || has_key(KEY_RIGHT) || has_key(KEY_UP) ||
            has_key(KEY_DOWN) || has_key(KEY_ENTER) || has_key(KEY_KPENTER) ||
-           has_key(KEY_BACKSPACE) || has_key(KEY_DELETE) || has_key(KEY_Z) || has_key(KEY_C) ||
-           has_key(KEY_F) || has_key(KEY_X) || has_key(KEY_0) || has_key(KEY_1) || has_key(KEY_2) ||
-           has_key(KEY_3) || has_key(KEY_4) || has_key(KEY_5) || has_key(KEY_6) ||
+           has_key(KEY_BACKSPACE) || has_key(KEY_DELETE) || has_key(KEY_Z) || has_key(KEY_X) ||
+           has_key(KEY_C) || has_key(KEY_D) || has_key(KEY_F) || has_key(KEY_0) || has_key(KEY_1) ||
+           has_key(KEY_2) || has_key(KEY_3) || has_key(KEY_4) || has_key(KEY_5) || has_key(KEY_6) ||
            has_key(KEY_7) || has_key(KEY_8) || has_key(KEY_9) || has_key(KEY_SYSRQ) ||
            has_key(KEY_HELP);
 }

@@ -247,17 +247,27 @@ void BaseViewModel::cancel_power_action() {
         publish_all();
         return;
     }
-
-    if (model_.shutdown_scheduled()) {
-        std::string error;
-        if (!platform::cancel_scheduled_shutdown(error)) {
-            set_status(error.c_str());
-            publish_all();
-            return;
-        }
-        model_.set_shutdown_scheduled(false);
-    }
     show_home_page();
+}
+
+bool BaseViewModel::cancel_scheduled_shutdown() {
+    if (!model_.shutdown_scheduled()) {
+        set_status("No timer scheduled");
+        publish_all();
+        return false;
+    }
+
+    std::string error;
+    if (!platform::cancel_scheduled_shutdown(error)) {
+        set_status(error.c_str());
+        publish_all();
+        return false;
+    }
+
+    model_.set_shutdown_scheduled(false);
+    set_status("Timer cancelled");
+    publish_all();
+    return true;
 }
 
 bool BaseViewModel::confirm_power_action() {

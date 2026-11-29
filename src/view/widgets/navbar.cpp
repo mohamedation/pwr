@@ -22,8 +22,8 @@ struct ShortcutSpec {
 };
 
 constexpr std::array<ShortcutSpec, 3> kConfirmShortcuts = {{
-    {"ESC", "Cancel"},
-    {"", ""},
+    {"ESC", "Back"},
+    {"D", "Stop timer"},
     {"Enter", "Confirm"},
 }};
 

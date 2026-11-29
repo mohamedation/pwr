@@ -180,6 +180,11 @@ private:
         }
 
         if (!long_pressed) {
+            if (key == 'd' || key == 'D') {
+                view_model_.cancel_scheduled_shutdown();
+                return true;
+            }
+
             if (view_model_.current_page() == model::AppPage::Home) {
                 if (key == LV_KEY_LEFT || key == 'z' || key == 'Z') {
                     view_model_.focus_previous();

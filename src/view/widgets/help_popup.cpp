@@ -22,16 +22,18 @@ constexpr std::array<HelpRow, 4> kHomeRows = {{
     {"HOLD ESC / 4", "Exit"},
 }};
 
-constexpr std::array<HelpRow, 2> kConfirmRows = {{
+constexpr std::array<HelpRow, 3> kConfirmRows = {{
     {"ENTER", "Confirm"},
-    {"ESC", "Cancel"},
+    {"ESC", "Back"},
+    {"D", "Stop timer"},
 }};
 
-constexpr std::array<HelpRow, 4> kScheduleRows = {{
+constexpr std::array<HelpRow, 5> kScheduleRows = {{
     {"UP / DOWN", "Select delay"},
     {"ENTER", "Confirm / custom"},
     {"0-9", "Type minutes"},
-    {"ESC", "Back / cancel"},
+    {"ESC", "Back"},
+    {"D", "Stop timer"},
 }};
 
 }

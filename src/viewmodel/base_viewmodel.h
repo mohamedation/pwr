@@ -55,6 +55,7 @@ public:
     void append_custom_digit(unsigned digit);
     void backspace_custom_digit();
     void cancel_power_action();
+    bool cancel_scheduled_shutdown();
     bool confirm_power_action();
     void request_quit();
 
