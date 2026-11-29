@@ -2,6 +2,7 @@
 
 #include "confirm_screen.h"
 #include "home_screen.h"
+#include "schedule_screen.h"
 
 namespace app {
 namespace {
@@ -58,6 +59,12 @@ void ScreenManager::show_confirm_screen() {
     has_loaded_page_ = true;
 }
 
+void ScreenManager::show_schedule_screen() {
+    load_screen(std::make_unique<screen::ScheduleScreen>(view_model_, assets_));
+    loaded_page_ = model::AppPage::Schedule;
+    has_loaded_page_ = true;
+}
+
 void ScreenManager::request_page(model::AppPage page) {
     requested_page_ = page;
 
@@ -75,12 +82,18 @@ void ScreenManager::flush_requested_page() {
         return;
     }
 
-    if (requested_page_ == model::AppPage::Confirm) {
+    switch (requested_page_) {
+    case model::AppPage::Confirm:
         show_confirm_screen();
-        return;
+        break;
+    case model::AppPage::Schedule:
+        show_schedule_screen();
+        break;
+    case model::AppPage::Home:
+    default:
+        show_home_screen();
+        break;
     }
-
-    show_home_screen();
 }
 
 lv_obj_t* ScreenManager::current_screen() const {
