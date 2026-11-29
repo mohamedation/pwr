@@ -406,30 +406,6 @@ int Application::run() {
     LOG_INFO("LVGL app started at {}x{}", lv_display_get_horizontal_resolution(display),
              lv_display_get_vertical_resolution(display));
 
-#if USE_DESKTOP
-    const bool capture_store = std::getenv("PWR_CAPTURE_STORE") != nullptr;
-    int capture_step = 0;
-    int settle_frames = 0;
-    const auto pump_ui = [&]() {
-        for (int i = 0; i < 12; ++i) {
-            lv_timer_handler();
-            lv_delay_ms(16);
-            if (!simulator_frame.process_events()) {
-                running = false;
-                break;
-            }
-        }
-    };
-    const auto save_shot = [](const char* relative_path) {
-        const auto result = platform::screenshot::capture_active_screen_to(relative_path);
-        if (result.success) {
-            LOG_INFO("store capture: {}", result.path);
-        } else {
-            LOG_WARN("store capture failed ({}): {}", relative_path, result.error);
-        }
-    };
-#endif
-
     while (running
 #if USE_DESKTOP
            && simulator_frame.process_events()
@@ -437,43 +413,6 @@ int Application::run() {
     ) {
         lv_timer_handler();
         lv_delay_ms(5);
-
-#if USE_DESKTOP
-        if (capture_store && running) {
-            if (settle_frames < 20) {
-                ++settle_frames;
-                continue;
-            }
-
-            switch (capture_step) {
-            case 0:
-                view_model.set_dark_mode(true);
-                view_model.show_home_page();
-                view_model.set_focused_action(model::PowerAction::Shutdown);
-                pump_ui();
-                save_shot("screenshot/store-home-dark.png");
-                ++capture_step;
-                break;
-            case 1:
-                view_model.begin_shutdown();
-                pump_ui();
-                save_shot("screenshot/store-confirm-dark.png");
-                ++capture_step;
-                break;
-            case 2:
-                view_model.cancel_power_action();
-                view_model.set_dark_mode(false);
-                view_model.set_focused_action(model::PowerAction::Restart);
-                pump_ui();
-                save_shot("screenshot/store-home-light.png");
-                ++capture_step;
-                break;
-            default:
-                running = false;
-                break;
-            }
-        }
-#endif
     }
 
     if (quit_observer) {
