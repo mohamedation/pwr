@@ -13,6 +13,7 @@ private:
 
     static void restart_clicked_cb(lv_event_t* event);
     static void shutdown_clicked_cb(lv_event_t* event);
+    static void timer_clicked_cb(lv_event_t* event);
 };
 
 }
