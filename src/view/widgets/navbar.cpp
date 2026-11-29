@@ -141,7 +141,9 @@ void NavBar::create_icon_buttons() {
 }
 
 void NavBar::update_icon_buttons() {
-    const bool is_confirm_page = view_model_.current_page() == model::AppPage::Confirm;
+    const auto page = view_model_.current_page();
+    const bool is_confirm_page =
+        page == model::AppPage::Confirm || page == model::AppPage::Schedule;
     const bool is_dark_mode = view_model_.is_dark_mode();
     const auto colors = view::palette(is_dark_mode);
     const char* theme_icon = is_dark_mode ? ICON_SUN : ICON_MOON;

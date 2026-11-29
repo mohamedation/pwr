@@ -27,6 +27,13 @@ constexpr std::array<HelpRow, 2> kConfirmRows = {{
     {"ESC", "Cancel"},
 }};
 
+constexpr std::array<HelpRow, 4> kScheduleRows = {{
+    {"UP / DOWN", "Select delay"},
+    {"ENTER", "Confirm / custom"},
+    {"0-9", "Type minutes"},
+    {"ESC", "Back / cancel"},
+}};
+
 }
 HelpPopup::HelpPopup(lv_obj_t* parent,
                      viewmodel::BaseViewModel& view_model,
@@ -147,18 +154,30 @@ bool HelpPopup::visible() const {
 }
 
 void HelpPopup::update_rows(model::AppPage page) {
-    const bool confirm = page == model::AppPage::Confirm;
-    lv_label_set_text(page_badge_, confirm ? "CONFIRM" : "HOME");
+    const HelpRow* rows = kHomeRows.data();
+    std::size_t count = kHomeRows.size();
+    const char* badge = "HOME";
+
+    if (page == model::AppPage::Confirm) {
+        rows = kConfirmRows.data();
+        count = kConfirmRows.size();
+        badge = "CONFIRM";
+    }
+    else if (page == model::AppPage::Schedule) {
+        rows = kScheduleRows.data();
+        count = kScheduleRows.size();
+        badge = "TIMER";
+    }
+
+    lv_label_set_text(page_badge_, badge);
     for (std::size_t i = 0; i < rows_.size(); ++i) {
-        const bool row_visible = confirm ? i < kConfirmRows.size() : i < kHomeRows.size();
-        if (!row_visible) {
+        if (i >= count) {
             lv_obj_add_flag(rows_[i].row, LV_OBJ_FLAG_HIDDEN);
             continue;
         }
         lv_obj_remove_flag(rows_[i].row, LV_OBJ_FLAG_HIDDEN);
-        const auto& row = confirm ? kConfirmRows[i] : kHomeRows[i];
-        lv_label_set_text(rows_[i].key, row.key);
-        lv_label_set_text(rows_[i].action, row.action);
+        lv_label_set_text(rows_[i].key, rows[i].key);
+        lv_label_set_text(rows_[i].action, rows[i].action);
     }
 }
 
